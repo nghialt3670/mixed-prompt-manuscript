@@ -1,0 +1,47 @@
+\section{RefDiff-Bench}\label{sec:benchmark}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/refdiff-pipeline.pdf}
+\caption{Construction of \bench{}. The red bench is the target. Two shorter descriptions each lead to one incorrect selection across three label orders. A fourteen-word description succeeds in every order. The verified expression and four visual cues then specify the same target for the same edit.}
+\label{fig:benchmark}
+\end{figure*}
+
+\subsection{Sampling candidate instances}
+We draw candidate objects from PACO-LVIS \citep{ramanathan2023paco}. Instance masks identify the target and other objects of its category, which we call distractors. We characterize each candidate by its relative mask area, proximity to surrounding objects, ambiguity among similar instances and entropy of category predictions. These measurements help select varied candidates. We measure the difficulty of referring to each candidate separately.
+
+\subsection{Finding a verified description}
+A speaker sees the scene and the indicated target. It proposes descriptions in consecutive word ranges of 1--5, 6--10 and 11--15 words. Within each range we test shorter candidates first. A validator checks whether the image supports each description. For a supported phrase, a listener receives the original image and a numbered view of the candidate instances. It must identify the same target under three permutations of the labels.
+
+Let \(V(r)\) indicate that a phrase is supported and the listener succeeds on every permutation. For the candidates \(\mathcal C\) examined for image \(I\) and object \(o\), we record
+\begin{equation}
+ \widehat L(I,o)=\min_{\{r\in\mathcal C\,:\,V(r)=1\}} |r|.
+ \label{eq:length}
+\end{equation}
+We stop at the first verified phrase. The estimate depends on the speaker, listener and search budget. A different speaker might find a shorter expression. If the search finds no verified phrase, the length remains undefined. We distinguish exhausted searches from incomplete evaluations.
+
+In Fig.~\ref{fig:benchmark}, the listener selects the wrong bench under the second labeling for both shorter expressions. The longer expression succeeds, giving \(\widehat L=14\) and a normalized score of \(14/15\). This observation concerns the tested descriptions and listener.
+
+\subsection{Adaptive sampling and paired edits}
+The verified length becomes available only after evaluating a candidate. We track the remaining quota in each length range and adjust the order in which we evaluate subsequent targets. This changes the distribution of scenes in the benchmark. We therefore report counts by length range and avoid interpreting these frequencies as population estimates.
+
+For each verified target we construct removal, replacement and recoloring requests. The same transformation appears with a textual reference, a point, a box, a scribble and an annotated mask. All four visual cues derive from the source annotation. The mask provides an oracle reference for target extent. The editor may still fail to carry out the operation.
+
+\begin{table}[t]
+\centering
+\caption{Development snapshot of \bench{}. The unit of sampling is a target in a distinct source image. Each target contributes three edit requests.}
+\label{tab:development}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Verified length & Targets & Requests \\
+\midrule
+1--5 words & 33 & 99 \\
+6--10 words & 28 & 84 \\
+11--15 words & 19 & 57 \\
+\midrule
+Total & 80 & 240 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\plan{Replace Table~\ref{tab:development} with a versioned dataset audit. Include eligibility, quotas, manual edits, incomplete and unresolved counts, cue synthesis, model versions and the held-out split. Plot the distributions of all four visual properties against verified length.}

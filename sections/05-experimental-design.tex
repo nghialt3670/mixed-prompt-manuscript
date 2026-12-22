@@ -1,0 +1,26 @@
+\section{Experimental design}\label{sec:design}
+
+\subsection{Matched conditions}
+The unit of comparison is a source image, target and requested operation with a fixed destination attribute or replacement. Within an editor, we hold the image resolution, random seed and denoising schedule fixed across modalities. Only the text condition receives the verified phrase. Direct point, box and scribble conditions use the supplied geometry without a segmentation model.
+
+The development configuration uses FLUX.2 Klein 4B, a 512-pixel long side and four denoising steps. It optimizes one reference token for ten Adam updates at learning rate \(0.5\), with \(\lambda=10^{-3}\) in Eq.~\eqref{eq:optimization}. These settings define a starting point for the experiments.
+
+\subsection{Comparisons}
+An unoptimized generic reference measures how much the editor can infer from scene salience and the requested action. A direct image mark tests whether the same cue is sufficient without learning a reference. Converting the cue into a description tests an alternative route through language. A segmentation-assisted condition measures the additional value of an estimated object boundary.
+
+\plan{Identify reproducible prior methods, specify each baseline's inputs and match computation where possible. Freeze settings before evaluating held-out targets. Record revisions, seeds, hardware and preprocessing.}
+
+\subsection{Edit quality and preservation}
+We follow the distinction between semantic consistency and perceptual quality in VIEScore \citep{ku2024viescore}. Our adaptation gives a judge the source, result and an outlined source to identify the intended instance. A separate judgment assesses the result alone. We report both components with their geometric mean and identify the judge and prompt version.
+
+We measure structural similarity, peak signal-to-noise ratio and mean squared error outside the target. This region includes distractors. A perfect preservation score is possible for an unchanged image, so we also assess whether the requested transformation occurred on the correct object. We record unintended changes to distractors separately.
+
+\subsection{Paired estimation}
+Let \(Y_{iom}\) denote an outcome for target \(i\), operation \(o\) and modality \(m\). For a higher-is-better outcome, define
+\begin{equation}
+ G_{iom}=Y_{iom}-Y_{io,\mathrm{text}}.
+ \label{eq:gain}
+\end{equation}
+A positive value favors the visual cue. We estimate uncertainty by resampling source images with all their operations and modalities together. Different renders of one target remain paired.
+
+\plan{Fix the primary endpoint and treatment of uncertain judgments before comparing methods. Document bootstrap intervals, multiple comparisons, missing outputs and judge calibration. Preserve the distinction between standard metrics and task-specific diagnostics.}

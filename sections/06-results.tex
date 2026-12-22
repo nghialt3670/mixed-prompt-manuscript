@@ -1,0 +1,33 @@
+\section{Results}\label{sec:results}
+
+\subsection{Does a visual reference improve editing?}
+\plan{Report matched comparisons separately for removal, replacement and recoloring. Include the number of independent targets, valid judgments and uncertainty intervals. Use Table~\ref{tab:main} for the overview and break down errors by operation.}
+
+\begin{table*}[t]
+\centering
+\caption{Planned comparison on held-out targets. Dashes indicate pending measurements. SC and PQ are semantic consistency and perceptual quality. The final three columns measure preservation outside the target.}
+\label{tab:main}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Reference & SC \(\uparrow\) & PQ \(\uparrow\) & Overall \(\uparrow\) & SSIM \(\uparrow\) & PSNR (dB) \(\uparrow\) & MSE \(\downarrow\) \\
+\midrule
+Verified text & --- & --- & --- & --- & --- & --- \\
+Point & --- & --- & --- & --- & --- & --- \\
+Box & --- & --- & --- & --- & --- & --- \\
+Scribble & --- & --- & --- & --- & --- & --- \\
+\midrule
+Annotated mask (oracle) & --- & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Does the advantage vary with description length?}
+Our central hypothesis predicts that the paired gain in Eq.~\eqref{eq:gain} increases with verified length. An alternative explanation is that long descriptions occur more often for small, crowded targets that challenge every modality. We will examine both absolute performance and paired gains to distinguish these possibilities.
+
+\plan{Plot gain against word count with a zero line, confidence bands and sample counts. Estimate the association within each operation and after adjustment for scene properties. Report flat or negative slopes alongside positive ones.}
+
+\subsection{Transfer across editors and datasets}
+\plan{Repeat the fixed protocol on a distinct editor architecture and an independently sourced referring-expression benchmark. Document any exclusions. Report sensitivity to the backbone and avoid pooling incompatible protocols.}
+
+\subsection{Qualitative comparisons}
+\plan{Show the same target and action across all five conditions. Include a text win, a visual win, a wrong-instance edit, a case of leakage and an unchanged output. Publish the sampling rule for these examples.}

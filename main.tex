@@ -1,0 +1,32 @@
+\documentclass[pdflatex,sn-mathphys-ay,iicol]{sn-jnl}
+\usepackage{graphicx,amsmath,amssymb,booktabs,xcolor}
+\newcommand{\slot}{\ensuremath{\langle v_1\rangle}}
+\newcommand{\method}{Mixed-Prompt}
+\newcommand{\bench}{RefDiff-Bench}
+\definecolor{draftink}{HTML}{13635E}
+\newif\ifshowplans
+\showplanstrue % Change to \showplansfalse to hide editorial notes.
+\newcommand{\plan}[1]{\ifshowplans\par\smallskip\noindent
+  {\small\color{draftink}\textbf{Draft plan.} #1\par}\smallskip\fi}
+
+\begin{document}
+\title[Mixed-Prompt]{Mixed-Prompt: Learning Visual References for Instance-Specific Image Editing}
+\input{authors}
+\input{sections/00-abstract}
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-method}
+\input{sections/04-benchmark}
+\input{sections/05-experimental-design}
+\input{sections/06-results}
+\input{sections/07-analysis}
+\input{sections/08-human-evaluation}
+\input{sections/09-discussion}
+\input{sections/10-conclusion}
+
+\backmatter
+\input{sections/declarations}
+\bibliography{references}
+\end{document}

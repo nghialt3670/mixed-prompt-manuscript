@@ -1,0 +1,12 @@
+\section{Mechanism and robustness}\label{sec:analysis}
+
+\subsection{Switching the intended instance}
+Take two same-category objects \(A\) and \(B\) in one scene. Issue the same recoloring request twice with the same noise. Move only the cue from \(A\) to \(B\). A successful pair requires the first edit to change \(A\) while preserving \(B\) and the second to change \(B\) while preserving \(A\). A model that always edits the most salient object cannot satisfy both conditions.
+
+\plan{Show both outputs and both attention maps. Compare with an unoptimized slot and shuffled references. Check whether attention moves even in cases where the edit stays on the original instance.}
+
+\subsection{Spatial objectives and optimization}
+\plan{Compare the geometry-specific losses against a common spatial loss. Vary attention direction, selected blocks, initialization, number of reference tokens and updates. Plot edit success against optimization time and report peak memory.}
+
+\subsection{Sensitivity to cues and language}
+\plan{Perturb clicks and boxes, vary stroke placement and compare human cues with synthesized cues. For fixed targets, compare alternate verified paraphrases and repeat the search with independent listeners. Assess whether length predicts an effect beyond the particular wording selected.}

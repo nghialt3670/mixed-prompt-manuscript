@@ -1,0 +1,67 @@
+\section{Mixed-Prompt editing}\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/mixed-prompt-edit.pdf}
+\caption{Learning a visual reference for one edit. The box specifies a phone and the instruction specifies the desired color. We update only the reference embedding. The maps visualize attention to the slot before and after optimization. The displayed losses describe this example and exclude regularization.}
+\label{fig:method}
+\end{figure*}
+
+\subsection{Paired instructions}
+Let \(I\) be the source image and \(u(\cdot)\) an instruction with one argument identifying the target. A textual request fills this position with a phrase \(r\). A mixed request instead uses a placeholder \(\slot\) bound to geometry \(v\) of type \(\tau\). For example, the template \emph{Change the color of \(\slot\) to bright blue} specifies the same color for every reference. The mixed input contains no textual description of the source object. A replacement object, when requested, remains part of the action.
+
+\subsection{Soft reference representation}
+We first encode the instruction with a generic word at the reference position. The default initialization is \emph{object}. Let \(H_0\in\mathbb{R}^{n\times d}\) be the contextual conditioning matrix. A row selector \(S\in\{0,1\}^{k\times n}\) extracts the \(k\) reference rows. The editor receives
+\begin{equation}
+ H(\Delta)=H_0+S^\top\Delta,\qquad
+ \Delta\in\mathbb{R}^{k\times d}.
+ \label{eq:slot}
+\end{equation}
+We initialize \(\Delta\) to zero for each request. The update changes the reference rows alone. In particular, the representations of the action and requested color stay fixed.
+
+\subsection{Spatial evidence from attention}
+Figure~\ref{fig:method} illustrates the default single-token setting. For a selected attention head, let \(a_i\) denote attention from source image query \(i\) to the reference key. We normalize the weights over the source grid,
+\begin{equation}
+ p_i=\frac{a_i+\epsilon}{\sum_j(a_j+\epsilon)}.
+ \label{eq:mass}
+\end{equation}
+This distribution records where the reference receives attention. The absolute strength of the response can change without changing its spatial distribution. We therefore evaluate the actual edit independently of the attention map.
+
+\subsection{Geometry-specific objectives}
+Write \(x_i\) for the center of grid cell \(i\), \(D\) for the grid diagonal and \(d(x,V)\) for Euclidean distance to a set \(V\). Each cue supplies a different constraint on \(p\).
+
+\medskip\noindent\textbf{Point.}
+For a click \(c\) projected to the attainable grid, the loss is
+\begin{equation}
+ \mathcal{L}_{\rm pt}=\sum_i p_i\|x_i-c\|^2/D^2.
+\end{equation}
+This penalizes both displacement of the centroid and dispersion around it.
+
+\medskip\noindent\textbf{Box.}
+Every location inside a box \(B\) is admissible. For \(d_i=d(x_i,B)\), the loss is
+\begin{equation}
+ \mathcal{L}_{\rm box}=\sum_i p_i\bigl(\mathbf{1}[d_i>0]+d_i^2/D^2\bigr).
+\end{equation}
+
+\medskip\noindent\textbf{Scribble.}
+A stroke \(C\) traces part of the target. With width parameter \(\sigma\) in grid units, we use
+\begin{equation}
+ \mathcal{L}_{\rm scr}=-\log\sum_i p_i
+ \exp\bigl(-d(x_i,C)^2/(2\sigma^2)\bigr).
+\end{equation}
+This favors mass near the stroke. It allows concentration on only part of the path.
+
+\medskip\noindent\textbf{Mask.}
+For a supplied segmentation, we pool the foreground onto the source grid and normalize it to obtain \(q\). We minimize the Jensen--Shannon divergence between \(p\) and \(q\). This condition gives the editor access to the annotated extent of the object.
+
+\subsection{Optimization and denoising}
+Let \(\overline{\mathcal L}_{\tau}\) denote the spatial loss aggregated across the selected attention maps. We solve
+\begin{equation}
+ \Delta^\star \approx \arg\min_\Delta
+ \left[\overline{\mathcal L}_{\tau}(H(\Delta),v)
+ +\frac{\lambda}{kd}\|\Delta\|_F^2\right].
+ \label{eq:optimization}
+\end{equation}
+The first denoising step supplies the attention signal in the default configuration. After optimization, the editor denoises from the original noise using \(H(\Delta^\star)\). No update carries over to the next request.
+
+\plan{Document the precise block and head selection for each evaluated backbone. Add pseudocode and compute costs. Distinguish direct geometric supervision from any variant that first estimates a mask.}

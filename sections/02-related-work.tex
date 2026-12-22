@@ -1,0 +1,12 @@
+\section{Related work}\label{sec:related}
+
+\subsection{Instruction following and visual reference}
+Instruction tuning teaches an editor to map a source image and a request to a modified scene \citep{brooks2023instructpix2pix}. RefEdit studies how editors interpret descriptions that distinguish objects within the scene \citep{pathiraja2025refedit}. Text--vision co-instruction combines semantic and spatial information \citep{xie2026text}. Our comparison asks a narrower question. Given a verified description, what changes when a spatial cue replaces the entire expression, including the target category?
+
+\subsection{Optimizing an image-specific representation}
+Imagic adapts a text embedding to a real image \citep{kawar2023imagic}. DragText updates text embeddings during point-based manipulation \citep{choi2025dragtext}. ControlMLLM uses inference-time optimization to direct attention toward a visually specified region in a multimodal language model \citep{wu2024controlmllm}. We study the conditioning rows of a frozen image editor that correspond to one reference. The proposed test of grounding is whether moving the reference transfers the requested operation to a different object.
+
+\subsection{Measuring the difficulty of reference}
+A scene may contain many instances yet admit a short description such as \emph{the red cup}. Conversely, a pair of nearly identical objects can require a relational description. We estimate difficulty from the outcome of a search for a successful expression and retain scene properties as separate explanatory variables.
+
+\plan{Review referring-expression generation, listener-based evaluation and spatial guidance in diffusion transformers. Compare the closest alternatives by input information, optimized variables, supervision and supported tasks.}

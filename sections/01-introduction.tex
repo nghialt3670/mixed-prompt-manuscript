@@ -1,0 +1,18 @@
+\section{Introduction}\label{sec:intro}
+
+Consider a photograph of seven park benches. A user wants to recolor one of them. The phrase \emph{the leftmost bench} seems precise until the viewer notices that the scene contains several rows. Specifying the row, its size and its position relative to the grass can resolve the ambiguity. A single click can express the same choice. In either case the requested transformation remains simple.
+
+Instruction-based editors translate everyday language into image changes \citep{brooks2023instructpix2pix}. Editing one instance among similar objects poses an additional problem \citep{pathiraja2025refedit}. A model may produce a convincing blue bench while selecting the wrong one, or it may recolor the entire row. A plausible output alone provides little evidence that the editor followed the reference.
+
+We study two decisions separately. The first is how a person specifies the target. The second is how an editor uses that specification to change the image. A description that succeeds in a recognition task provides a useful control for the second question. If an independent listener can select the target, we can ask whether an editor can act on the same information.
+
+\method{} places a visual reference in the grammatical position normally occupied by a referring expression. The instruction supplies the action and its arguments, such as the desired color. The geometry supplies evidence about the target. We optimize the representation of the reference for each input while leaving the editor frozen.
+
+Our study makes three contributions.
+\begin{enumerate}
+\item We formulate visual reference learning as a spatial constraint on the contextual representation of a designated instruction slot.
+\item We construct \bench{}, which pairs verified linguistic references with visual cues for the same target and operation.
+\item We design a paired evaluation to test whether the benefit of visual referencing varies with the length of the verified description, and whether changing the cue changes the selected instance.
+\end{enumerate}
+
+\plan{Open with a controlled pair of actual edits from one photograph. Repeat the instruction and move only the cue. Once the study is complete, state the principal effect and its uncertainty here and in the abstract.}
